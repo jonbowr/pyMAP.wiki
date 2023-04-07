@@ -8,7 +8,8 @@ This will be our spot to access usage info about our data analysis and processin
 
 ### Make sure to add anaconda to path
 
-- From start menu open Anaconda Prompt and run these commands where conda and where python, and you will get the following results,
+- From start menu open Anaconda Prompt and run these commands where conda and where python, and you will get the following results,   
+
 ![image](https://user-images.githubusercontent.com/25371003/230676984-1f58008e-8974-4199-ac42-28946a6acc1c.png)
 
 - Now, we have to add these two addresses to environment variables
