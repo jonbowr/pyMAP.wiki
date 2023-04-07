@@ -23,4 +23,9 @@ This will be our spot to access usage info about our data analysis and processin
 - Click OK for every window
 - Now open CMD and type conda --version and python --version one by one confirm if you have added the path to the environment variable correctly
 
+
+### Also add ipython defaults
+- copy ipythondefaults from package to
+users\USERNAME\.ipython\profile_default
+- edit path spot to do the stuff
 This wiki is currently in beta
