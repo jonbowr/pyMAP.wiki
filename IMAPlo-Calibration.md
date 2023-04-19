@@ -31,3 +31,19 @@ Sample Standardized routines:
 
 
 ** need to add function calls giving user how do do this stuff
+
+# Load Functions
+- load functions are organized according to instrument/facility, data type, and version
+   - for a given instrument, IMAP-lo EM for example, we will want to process data of several different types (ILO_IFB, ILO_TOF_BD...). 
+   - Given that the isntrument is in development, these functions may need to change with instrument modifications, requiring us to have different versions of load functions.  
+- so we setup a library of functions all accessable to the .load command.
+
+## Adding load functions
+In the event that you want to add some new instrument data to the load library:
+1. initialize a new folder by copying BLANK_LOAD_LIB and assigning it a name. Each instrument will need a load.py library. This load.py library must contain a load function which takes as input:
+- as_runloc: Str file location pointing to the data we want to load 
+- dtype: the data type (for a given instrument) we want to load
+- version: Data Version
+2. Add the folder location to the data/instrument/__init__.py
+3. add a name for the load lib to the loadlib dictionary in data/load.py
+
