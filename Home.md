@@ -28,4 +28,5 @@ This will be our spot to access usage info about our data analysis and processin
 - copy ipythondefaults from package to
 users\USERNAME\.ipython\profile_default
 - edit path spot to do the stuff
+
 This wiki is currently in beta
