@@ -68,4 +68,45 @@ $28.0 < r_{impact} < 49.0$
 
 A figure depicting the impact geometry can be seen in figure fig:traj_geometries. Here we see one fallback of this approximation in that this method doesn't actively check for any impacts on the wall of the ToF. The illuminated area in blue, marks the particle impact location projected on the MCP plane, for trajectory angular range. The purple region marks the observable MCP impact locations, but one can see that on the flanks there is an area which is deemed "observable" by our simple extrapolation method, but where the only way to arrive at this location the particle would have to pass through a wall of the  MCP. So while this method is a slight improvement over simply selecting for particles that hit the entrance foil, integration with full ToF simulations will provide a better characterization of the instrument response. 
 
+## Electrostatics Voltage Estep Table
+
+[IMAP_lo_voltage_stepping_table_5.xlsx](https://github.com/jonbowr/pyMAP/files/12441937/IMAP_lo_voltage_stepping_table_5.xlsx)
+
+We define a voltage stepping table, including the ESA-CS region electrode voltages, simulated energy resolutions and peak energies for all 7 steps, includes calculation of the incident center energy for hydrogen.
+- IBEX-Lo 
+- IMAP-Lo 1.1
+- IMAP-lo .7
+- IMAP-lo Background
+
+# Conversion Surface Scattering
+
+![Scattering Designation](https://github.com/jonbowr/pyMAP/assets/25371003/05d1e3e3-8cc3-470d-bfa7-daad7a0f9669)
+
+To simulate the cs scatterin effects, we develop a mone-carlo method to apply cs scattering effect to incident ion distributions so that we may determine recoil ion distributions for usage in instrument electrostatic simulations.  Calibration has shown that the energy loss, conversion efficiency and rcoil angular scattering widths all vary according to the particle velocity incident to the CS surface plane. Basically, for a mono-energetic beam, higher energy particles, hitting close to perpendicular to the surface plane will lose more energy, have a higher chance of conversion, and scatter to a wider angular distribution when compared to a lower energy beam scattered in small angles from the surface plane. Here, calibration observations for O and Ne show a linear relationship between velocity perpendicular to the conversion surface and angular recoils scattering FWHM [Neuland 2014]. Using this relationship, each particle's incident velocity is used to define unique scattering probability distribution which are then sampled to give us a distribution of ions recoiling from the conversion surface. The conversion efficiency, defined as a function of incident velocity [Wahlstrom 2008], is simply incorperated as a weight factor for each particle in the final integration. The simulation process goes like this: 
+1. Select cs scattering calibration observations and average the resulting distribution values: conversion efficiency, azimuthal and elevation scattering fwhm, energy loss. Taking results from a handful of CS scattering runs reduces measurement scatter allowing for better model interpolation. 
+2. Determine v_perp (velocity component perpendicular to th cs) to linearize the scattering distributions. 
+    - [Neuland 2014]
+    - Incident ion velocity perpendicular to CS determines 
+        - Energy loss at CS
+        - Recoil scattering angular distribution widths
+        - ionization efficiency
+    - recoil scattering distribution functions will also vary with species and CS properties
+3. Linear fit cs scattering response functions
+4. define PDFs to assign functional shape to the scattered distributions. These functions are assigned Heuristically, as a current best guess of the distribution shapes. 
+    - Energy loss: Poisson distribution (k=1,b = .155, c = 0)
+    
+    $y(x1)=\dfrac{a(xk^2)^k\exp{-xk^2}}{N*k!}$  
+    for
+    
+    $x = (x-c)/b$  and $ N = \dfrac{k^k*\exp{-k}}{k!}$
+    - Elevation angle ($theta$) Poisson distribution (k = 1, b = .405,k = 1)
+        - same as above
+    - azimuth angle: gaussian distribution
+5. Sample normalized pdf and modulate the resulting values according to calibration curves to get recoil value
+    - Ke: peak of resulting poisson distribution determined by CS calibration energy loss curve and incident neutral v_perp
+    - $\theta$: peak of resulting poisson distribution determined using incident neutral velocity, assuming specular reflection, fwhm of poisson distribution determined by CS scattering calibration curves and incident neutral v_perp
+    - $\theta$: peak of resulting gaussian determined using incident neutral velocity, fwhm of gaussian distribution determined by CS scattering calibration curves and incident neutral v_perp
+
+
+
 
