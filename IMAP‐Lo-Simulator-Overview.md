@@ -83,30 +83,70 @@ We define a voltage stepping table, including the ESA-CS region electrode voltag
 ![Scattering Designation](https://github.com/jonbowr/pyMAP/assets/25371003/05d1e3e3-8cc3-470d-bfa7-daad7a0f9669)
 
 To simulate the cs scatterin effects, we develop a mone-carlo method to apply cs scattering effect to incident ion distributions so that we may determine recoil ion distributions for usage in instrument electrostatic simulations.  Calibration has shown that the energy loss, conversion efficiency and rcoil angular scattering widths all vary according to the particle velocity incident to the CS surface plane. Basically, for a mono-energetic beam, higher energy particles, hitting close to perpendicular to the surface plane will lose more energy, have a higher chance of conversion, and scatter to a wider angular distribution when compared to a lower energy beam scattered in small angles from the surface plane. Here, calibration observations for O and Ne show a linear relationship between velocity perpendicular to the conversion surface and angular recoils scattering FWHM [Neuland 2014]. Using this relationship, each particle's incident velocity is used to define unique scattering probability distribution which are then sampled to give us a distribution of ions recoiling from the conversion surface. The conversion efficiency, defined as a function of incident velocity [Wahlstrom 2008], is simply incorperated as a weight factor for each particle in the final integration. The simulation process goes like this: 
-1. Select cs scattering calibration observations and average the resulting distribution values: conversion efficiency, azimuthal and elevation scattering fwhm, energy loss. Taking results from a handful of CS scattering runs reduces measurement scatter allowing for better model interpolation. 
-2. Determine v_perp (velocity component perpendicular to th cs) to linearize the scattering distributions. 
+1. Average Scattering calibration observations 
+2. Linearize in $v_{perp}$
+3. Linear fit cs scattering response functions
+4. define PDFs to assign functional shape to the scattered distributions. 
+5. Sample normalized pdf and modulate the resulting values according to calibration curves to get recoil value
+    - Ke: peak of resulting poisson distribution determined by CS calibration energy loss curve and incident neutral v_perp
+    - $\theta$: peak of resulting poisson distribution determined using incident neutral velocity, assuming specular reflection, fwhm of poisson distribution determined by CS scattering calibration curves and incident neutral v_perp
+    - $\theta$: peak of resulting gaussian determined using incident neutral velocity, fwhm of gaussian distribution determined by CS scattering calibration curves and incident neutral v_perp
+
+## Modeling CS Scattering Cal Results
+![image](https://github.com/jonbowr/pyMAP/assets/25371003/7cd64848-b97e-4e9b-aa80-5a31a423a87f)
+
+Next we select cs scattering calibration observations and average the resulting distribution values [036b,039,100P,40P,L109]: conversion efficiency, azimuthal and elevation scattering fwhm, energy loss. Taking results from a handful of CS scattering runs reduces measurement scatter allowing for better model interpolation. 
+
+We then linearize them according to the perpendicular velocity component colliding with the cs, 
     - [Neuland 2014]
     - Incident ion velocity perpendicular to CS determines 
         - Energy loss at CS
         - Recoil scattering angular distribution widths
         - ionization efficiency
     - recoil scattering distribution functions will also vary with species and CS properties
-3. Linear fit cs scattering response functions
-4. define PDFs to assign functional shape to the scattered distributions. These functions are assigned Heuristically, as a current best guess of the distribution shapes. 
-    - Energy loss: Poisson distribution (k=1,b = .155, c = 0)
-    
-    $y(x1)=\dfrac{a(xk^2)^k\exp{-xk^2}}{N*k!}$  
-    for
-    
-    $x = (x-c)/b$  and $ N = \dfrac{k^k*\exp{-k}}{k!}$
-    - Elevation angle ($theta$) Poisson distribution (k = 1, b = .405,k = 1)
-        - same as above
-    - azimuth angle: gaussian distribution
-5. Sample normalized pdf and modulate the resulting values according to calibration curves to get recoil value
-    - Ke: peak of resulting poisson distribution determined by CS calibration energy loss curve and incident neutral v_perp
-    - $\theta$: peak of resulting poisson distribution determined using incident neutral velocity, assuming specular reflection, fwhm of poisson distribution determined by CS scattering calibration curves and incident neutral v_perp
-    - $\theta$: peak of resulting gaussian determined using incident neutral velocity, fwhm of gaussian distribution determined by CS scattering calibration curves and incident neutral v_perp
 
+the resulting curves are linearly fit according to the velocity incident to the cs
+## Define Recoil PDFs
 
+![image](https://github.com/jonbowr/pyMAP/assets/25371003/77a6aa1c-af0d-4af3-9e57-202561124600)
 
+These functions are assigned Heuristically, as a current best guess of the distribution shapes. 
+- Energy loss: Poisson distribution (k=1,b = .155, c = 0)
+$y(x1)=\dfrac{a(xk^2)^k\exp{-xk^2}}{N*k!}$  
 
+for
+
+$x = (x-c)/b$  and $ N = \dfrac{k^k*\exp{-k}}{k!}$
+
+- Elevation angle ($theta$) Poisson distribution (k = 1, b = .405,k = 1)
+    - PDF peak determined using incident N velocity assuming specular reflection, 
+    - FWHM determined using incident N velocity and  CS scattering calibration curves
+- azimuth angle: gaussian distribution
+    - FWHM determined from incident neutral velocity and CS scattering calibration curves
+
+![image](https://github.com/jonbowr/pyMAP/assets/25371003/19595681-8817-4d53-b4d3-8099d480f9fa)
+
+## Sputtering
+
+![image](https://github.com/jonbowr/pyMAP/assets/25371003/c4be5920-9465-457c-9f54-caa34d319ddb)
+
+Next we add a calculation of the secondary ion sputtering energy and angle coupling, by following a calculation from Eckstein. Energy-angle coupleing is attained through a statistical energy loss process, and a calculation of energ-momentum conservation for two colliding particles for defined incident and recoil collision angles. Collision angles exceeding the 90 deg limit of the Eckstein model are assumed to have an energy distribution defined in accordance with the surface binding energy of the recoil ion emmited from a silicon surface [Hofer]. 
+
+we take a fraction of the provided particle x and v vectors, then pick at random some defined fraction of them to generate a sputtered product. The particles generating sputtered ions, are given cos distributions in elevation and azimuthal angle. Then these incident and recoiled particle distributions are use are used to determine the  particles recoil energy. This effectively couples the recoil angle and energy distribuitons, giving the ions recoiling in the same direction as the incident neutral more energy on average, as compared to ions emmitted backward. This also introduces the option to change our recoil ion energy distribution for different sputtered species. 
+
+We define the inellastic recoil-energy function from [Eckstein 1987], which takes as an input
+- E0: incidention Neutral energy
+- E1: recoil ion energy (determined thorugh the usual way assigning a randomized energy loss process)
+- theta1: incident neutral elevation angle
+- phi1: incident neutral azimuth angle
+- theta1: recoil ion elevation angle
+- phi1: recoil ion azimuth angle
+- M1: mass of incident neutral
+- M2: mass of sputtered neutral
+- mean_E_loss: average energy loss experessed as a fraction of the incident neutral energy
+
+![image](https://github.com/jonbowr/pyMAP/assets/25371003/cad5c7e2-442b-4797-acd9-edb98ca7e031)
+
+![image](https://github.com/jonbowr/pyMAP/assets/25371003/f7d89f3b-22da-43ee-a224-5ecba74d200b)
+
+![image](https://github.com/jonbowr/pyMAP/assets/25371003/83890158-8907-463c-8796-84a82f2dc9f1)
