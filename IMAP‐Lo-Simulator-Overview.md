@@ -50,7 +50,7 @@ $\phi = atan2(v_{\theta},v_{x})$
 
 ## Determining Particle observability
 
-![image](https://github.com/jonbowr/pyMAP/assets/25371003/3d4c43e4-2869-4842-9d21-ef4e50d5bf6b)
+![ToF_Obs](https://github.com/jonbowr/pyMAP/assets/25371003/f9d089de-77c8-4672-83d8-f785ec336d88)
 
 At this point, because these simulations have not been fully integrated with the time of flight simulations, particle observability is determined explicitly by the impact location at the ToF carbon foil. The simplest way to assign particle observability is to simply select for the particles which have an impact location on the ToF entrance foil, which we do with a simple logical filter. Where some particle, $N(r_{impact},x_{impact})$, is observable if: 
 
