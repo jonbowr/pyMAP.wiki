@@ -130,7 +130,7 @@ $x = (x-c)/b$  and $ N = \dfrac{k^k*\exp{-k}}{k!}$
 
 ![image](https://github.com/jonbowr/pyMAP/assets/25371003/c4be5920-9465-457c-9f54-caa34d319ddb)
 
-Next we add a calculation of the secondary ion sputtering energy and angle coupling, by following a calculation from Eckstein. Energy-angle coupleing is attained through a statistical energy loss process, and a calculation of energ-momentum conservation for two colliding particles for defined incident and recoil collision angles. Collision angles exceeding the 90 deg limit of the Eckstein model are assumed to have an energy distribution defined in accordance with the surface binding energy of the recoil ion emmited from a silicon surface [Hofer]. 
+Next we add a calculation of the secondary ion sputtering energy and angle coupling, by following a calculation from Eckstein. Energy-angle coupling is attained through a statistical energy loss process, and a calculation of energy-momentum conservation for two colliding particles for defined incident and recoil collision angles. Collision angles exceeding the 90 deg limit of the Eckstein model are assumed to have an energy distribution defined in accordance with the surface binding energy of the recoil ion emmited from a silicon surface [Hofer]. 
 
 we take a fraction of the provided particle x and v vectors, then pick at random some defined fraction of them to generate a sputtered product. The particles generating sputtered ions, are given cos distributions in elevation and azimuthal angle. Then these incident and recoiled particle distributions are use are used to determine the  particles recoil energy. This effectively couples the recoil angle and energy distribuitons, giving the ions recoiling in the same direction as the incident neutral more energy on average, as compared to ions emmitted backward. This also introduces the option to change our recoil ion energy distribution for different sputtered species. 
 
@@ -150,3 +150,69 @@ We define the inellastic recoil-energy function from [Eckstein 1987], which take
 ![image](https://github.com/jonbowr/pyMAP/assets/25371003/f7d89f3b-22da-43ee-a224-5ecba74d200b)
 
 ![image](https://github.com/jonbowr/pyMAP/assets/25371003/83890158-8907-463c-8796-84a82f2dc9f1)
+
+## Sputtering Distribution Functions
+A defined fraction of particles that collide with the CS are classified as sputtered
+- Angular distribution set as cos distribution
+perpendicular to CS
+
+We define two sub groups of sputtered ions 
+1. Knock on sputtered ions
+- Energy determined from recoil scatter angles
+[Eckstein 1987]
+2.Surface Emitted sputtered ions
+- Energy determined from Si surface binding
+energy [Hofer].
+
+![image](https://github.com/jonbowr/pyMAP/assets/25371003/0c7024ea-c65d-4929-9618-654d370b4228)
+- Ebind(H,Si)= 6.9eV [Kudriavtsev 2004]
+- Currently only implemented for H to sputter H
+
+![image](https://github.com/jonbowr/pyMAP/assets/25371003/37564021-6458-41c7-8018-60dc0a18017a)
+
+![image](https://github.com/jonbowr/pyMAP/assets/25371003/aae7be9e-96fa-4bee-a72b-c90f7231ad17)
+
+# Simulator Free Parameters
+
+![image](https://github.com/jonbowr/pyMAP/assets/25371003/19c000a3-5ba3-4f2c-b459-907774c5df99)
+
+## Parameter Variation
+
+### Varying Energy Loss [a1m]
+![image](https://github.com/jonbowr/pyMAP/assets/25371003/2c1be870-8cd6-47c1-9b69-1d50e97c7e64)
+
+![image](https://github.com/jonbowr/pyMAP/assets/25371003/4d79bbba-7908-4b4a-b0b2-d370d87207cd)
+
+### Varying Energy Loss [b1m]
+![image](https://github.com/jonbowr/pyMAP/assets/25371003/fcf19df0-00f5-498d-a5f9-a2c60316a449)
+
+# Simulator Application
+- Reduce the required test suit: compress test time
+    - Reduce the number of energy steps tested during FM Cal
+    - Reduce incident beam angular test to only one dimension.
+    - Extrapolate to other PAC voltages
+- Define link between FM and EM for supplemental calibration
+- Determine the intrinsic instrument response
+    - Need to de-convolve distribution function of incident neutral from the CS scattering and the electrostaticresponse
+    - Ultimately this will require detailed knowledge about the energy spectrum of the incident neutrals
+        - Given that the Princeton System is brand new, our full understanding of its low energy operation willlikely be limited
+        - Supplement Flight calibration measurements with EM calibration in Bern to exploit the extensiveoperational knowledge of MEFISTO at low energies
+    - Use the Bern measurements to cross calibrate the model
+        - Verify and inform our assumptions about the Princeton N distribution and constrain the IMAP-Lo Model
+# Calibration-Simulation Results
+
+## References
+Eckstein, W. (1987). Direct Recoil Sputtering and Secondary Ion Production. Nuclear Instruments and Methods in Physics
+Research, B27, 78–93.
+
+Neuland, M. B., Riedo, A., Scheer, J. A., & Wurz, P. (2014). Self-supporting CVD diamond charge state conversion surfaces for
+high resolution imaging of low-energy neutral atoms in space plasmas. Applied Surface Science, 313, 293–303.
+https://doi.org/10.1016/j.apsusc.2014.05.206
+
+Wahlström, P., Scheer, J. A., Wurz, P., Hertzberg, E., & Fuselier, S. A. (2008). Calibration of charge state conversion surfaces for
+neutral particle detectors. Journal of Applied Physics, 104(3). https://doi.org/10.1063/1.2957064
+
+Kudriavtsev, Y., Villegas, A., Godines, A., & Asomoza, R. (2004). Calculation of the surface binding energy for ion sputtered particles.
+https://doi.org/10.1016/j.apsusc.2004.06.014
+
+Hofer, W. O. (n.d.). 2. Angular, Energy, and Mass Distribution of Sputtered Particles. Topics in Applied Physics (Vol. 64).
