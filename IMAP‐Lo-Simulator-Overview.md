@@ -201,7 +201,7 @@ energy [Hofer].
         - Verify and inform our assumptions about the Princeton N distribution and constrain the IMAP-Lo Model
 # Calibration-Simulation Results
 
-## References
+# References
 Eckstein, W. (1987). Direct Recoil Sputtering and Secondary Ion Production. Nuclear Instruments and Methods in Physics
 Research, B27, 78–93.
 
