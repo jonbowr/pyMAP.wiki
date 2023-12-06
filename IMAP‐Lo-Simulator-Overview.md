@@ -5,7 +5,7 @@ Ultimately we simulate the response function of the ESA-CS subsystem is for neut
 
 ---
 
-This overview is a live document and is updated as often as possible. Please talk to verify information is up to date. 
+This overview is a live document and is updated as often as possible. Please reach out to verify information is up to date. 
 
 love,   
 Jon   
