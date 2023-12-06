@@ -1,7 +1,15 @@
 # Overview
 Here we outline the functionality and construction of the IMAP-lo electrostatics and conversion surface scattering simulations. All of the simulations discussed here are performed with SIMION ion simulation software in conjunction with data analysis tools I have generated for this project. Primarily we discuss generating the up-to date IMAP-lo model, but we also expand into the functionality of IBEX-lo. Having directly comparable simulations relating IMAP and IBEX is massively valuable in that we can compare the results found here to actual instrument response (IMAP-lo is very similar to IBEX-lo electrostatically).
 
-Ultimately we simulate the response function of the ESA-CS subsystem is for neutrals incident to the conversion surface using a three stage monte-carlo approach. To start we define a probability distirbution of neutral particles which best represents the incident calibration beam, and fly the neutral particles to collision positions on the CS. The second stage assumes some utilizes calibration observations to account for surface scattering interactions on the CS, while the third stage simulates the ion flight through the optical path of the ESA. 
+Ultimately we simulate the response function of the ESA-CS subsystem is for neutrals incident to the conversion surface using a three stage monte-carlo approach. To start we define a probability distribution of neutral particles which best represents the incident calibration beam, and fly the neutral particles to collision positions on the CS. The second stage assumes some utilizes calibration observations to account for surface scattering interactions on the CS, while the third stage simulates the ion flight through the optical path of the ESA. 
+
+---
+
+This overview is a live document and is updated as often as possible. Please talk to verify information is up to date. 
+
+love,   
+Jon   
+jonathan.bower@unh.edu
 
 ## Instrument Geometry:  
 
