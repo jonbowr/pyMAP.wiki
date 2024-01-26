@@ -118,12 +118,14 @@ the resulting curves are linearly fit according to the velocity incident to the 
 ![image](https://github.com/jonbowr/pyMAP/assets/25371003/6404ad08-240c-4afe-b9c2-6f663243bbbc)
 
 These functions are assigned Heuristically, as a current best guess of the distribution shapes. 
-- Energy loss: Poisson distribution (k=1,b = .155, c = 0)
+- Energy loss: Poisson distribution (k=1,b = .155, c = 0)   
 $y(x1)=\dfrac{a(xk^2)^k\exp{-xk^2}}{N*k!}$  
 
 for
 
-$x = (x-c)/b$  and $ N = \dfrac{k^k*\exp{-k}}{k!}$
+$x = (x-c)/b$  and 
+
+$ N = \dfrac{k^k*\exp{-k}}{k!}$
 
 - Elevation angle ($theta$) Poisson distribution (k = 1, b = .405,k = 1)
     - PDF peak determined using incident N velocity assuming specular reflection, 
