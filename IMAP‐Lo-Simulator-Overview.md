@@ -47,7 +47,7 @@ Our simulator starts from simion Gem files which define an axialy symmetric cros
 The limitation of the SIMION GUI makes addressing some of our simulation goals quite difficult, so I went forward and built a python wrapper for SIMION which automates and expands on SIMIONs functionality. Effectively this package utilizes SIMIONs backend to perform the actual particle trajectory and field calculations, but provides input and processes the output. While SIMION does integrate with LUA for programmatic input and automization, python provides a much wider breadth of functionality, in particular in data visualization in a language which is more widely used. The goal here is to generate a simulation tool which is simple and robust enough that others in the community using SIMION to refine ion optics can also utilize this tool, making some of SIMIONs more advanced features accessible at a lower entrance level. simPyon expands on SIMIONs capabilities in a number of ways, but most importantly it parallelizes the simion fly function, which greatly reduces calculation times and more effectively exploits the hardware advancements of the last decade. simPyon also exploits the vast library of python data visualization packages and directly integrates with numPy to streamline post processing.
 
 ## Coordinate System
-![image](https://github.com/jonbowr/pyMAP/assets/25371003/d3442573-e731-4ee3-8b97-2e7728f4d50e)
+<img src = "https://github.com/jonbowr/pyMAP/assets/25371003/d3442573-e731-4ee3-8b97-2e7728f4d50e" width = "75%">
 
 To exploit the cylindrical symmetry of our simulations we need to transform from the spherically defined coordinate system defined by SIMION to a cylindrical system. I find the transformation a little easier using the velocity components rather than the angles. The figure above shows my definition of theta and phi. To get the trajectory angles I define the cylindrical velocity components:
 
@@ -115,7 +115,7 @@ We then linearize them according to the perpendicular velocity component collidi
 
 the resulting curves are linearly fit according to the velocity incident to the cs
 ## Define Recoil PDFs
-![image](https://github.com/jonbowr/pyMAP/assets/25371003/6404ad08-240c-4afe-b9c2-6f663243bbbc)
+<img src = "https://github.com/jonbowr/pyMAP/assets/25371003/6404ad08-240c-4afe-b9c2-6f663243bbbc" width = "50%">
 
 These functions are assigned Heuristically, as a current best guess of the distribution shapes. 
 - Energy loss: Poisson distribution (k=1,b = .155, c = 0)   
@@ -123,9 +123,7 @@ $y(x1)=\dfrac{a(xk^2)^k\exp{-xk^2}}{N*k!}$
 
 for
 
-$x = (x-c)/b$  and 
-
-$ N = \dfrac{k^k*\exp{-k}}{k!}$
+$x = (x-c)/b$  and   $N=\dfrac{k^k*\exp{-k}}{k!}$
 
 - Elevation angle ($theta$) Poisson distribution (k = 1, b = .405,k = 1)
     - PDF peak determined using incident N velocity assuming specular reflection, 
