@@ -101,7 +101,7 @@ To simulate the cs scatterin effects, we develop a mone-carlo method to apply cs
     - $\theta$: peak of resulting gaussian determined using incident neutral velocity, fwhm of gaussian distribution determined by CS scattering calibration curves and incident neutral v_perp
 
 ## Modeling CS Scattering Cal Results
-![image](https://github.com/jonbowr/pyMAP/assets/25371003/7cd64848-b97e-4e9b-aa80-5a31a423a87f)
+![Scattering_properties](https://github.com/jonbowr/pyMAP/assets/25371003/72b7cf05-4281-49ae-9ba3-c7f4dcbb334a)
 
 Next we select cs scattering calibration observations and average the resulting distribution values [036b,039,100P,40P,L109]: conversion efficiency, azimuthal and elevation scattering fwhm, energy loss. Taking results from a handful of CS scattering runs reduces measurement scatter allowing for better model interpolation. 
 
