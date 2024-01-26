@@ -115,8 +115,7 @@ We then linearize them according to the perpendicular velocity component collidi
 
 the resulting curves are linearly fit according to the velocity incident to the cs
 ## Define Recoil PDFs
-
-![image](https://github.com/jonbowr/pyMAP/assets/25371003/77a6aa1c-af0d-4af3-9e57-202561124600)
+![image](https://github.com/jonbowr/pyMAP/assets/25371003/6404ad08-240c-4afe-b9c2-6f663243bbbc)
 
 These functions are assigned Heuristically, as a current best guess of the distribution shapes. 
 - Energy loss: Poisson distribution (k=1,b = .155, c = 0)
